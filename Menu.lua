@@ -114,7 +114,13 @@ local function Layout()
         row.text:SetText(ns.Tracking:Name(id))
         row.check:SetShown(id == current)
         row:ClearAllPoints()
-        row:SetPoint("TOPLEFT", anchor, "BOTTOMLEFT", 0, anchor == title and -4 or 0)
+        -- Secure rows can't anchor to regions such as the title FontString,
+        -- so the first row anchors to the menu frame at the title's offset.
+        if anchor == title then
+            row:SetPoint("TOPLEFT", frame, "TOPLEFT", PAD, -(PAD + title:GetStringHeight() + 4))
+        else
+            row:SetPoint("TOPLEFT", anchor, "BOTTOMLEFT", 0, 0)
+        end
         row:Show()
         anchor = row
     end
@@ -153,8 +159,13 @@ function Menu:Toggle(owner)
     end
     frame.owner = owner
     frame:ClearAllPoints()
-    if owner and owner:IsVisible() then
-        frame:SetPoint("TOPRIGHT", owner, "BOTTOMLEFT", 8, 8)
+    -- Always anchor to UIParent, never to the owner: the secure rows hang off
+    -- this frame, and a protected frame's anchor chain must not run through
+    -- the minimap button and the Blizzard minimap frames behind it.
+    if owner and owner:IsVisible() and owner:GetLeft() then
+        local s = owner:GetEffectiveScale() / UIParent:GetEffectiveScale()
+        frame:SetPoint("TOPRIGHT", UIParent, "BOTTOMLEFT",
+            owner:GetLeft() * s + 8, owner:GetBottom() * s + 8)
     else
         local x, y = GetCursorPosition()
         local scale = UIParent:GetEffectiveScale()
