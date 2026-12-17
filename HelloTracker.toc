@@ -8,6 +8,7 @@
 ## IconTexture: Interface\AddOns\HelloTracker\Icon.png
 ## Category: Map & Minimap
 ## X-License: MIT
+## X-Curse-Project-ID: 1882783
 
 Core.lua
 Config.lua
