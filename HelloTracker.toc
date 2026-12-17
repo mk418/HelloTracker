@@ -1,0 +1,17 @@
+## Interface: 11509
+## Title: HelloTracker
+## Notes: Tracking for Classic Era - a quick-pick menu, a cycle keybind for herbs and ore, and a reminder after death.
+## Author: Drikk
+## Version: 0.1.0
+## SavedVariables: HelloTrackerDB
+## SavedVariablesPerCharacter: HelloTrackerCharDB
+## IconTexture: Interface\Icons\INV_Misc_Flower_02
+## Category: Map & Minimap
+## X-License: MIT
+
+Core.lua
+Config.lua
+Tracking.lua
+Buttons.lua
+Menu.lua
+Minimap.lua

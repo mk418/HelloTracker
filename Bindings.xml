@@ -1,0 +1,3 @@
+<Bindings>
+    <Binding name="CLICK HelloTrackerCycleButton:LeftButton" header="HELLOTRACKER" category="HelloTracker"/>
+</Bindings>

@@ -1,0 +1,39 @@
+# HelloTracker
+
+Tracking for WoW Classic Era: pick a tracking spell from the minimap, switch between herbs and ore with one key, and get your tracking back after you die.
+
+> **Heads up**: this is a personal work in progress. I build and evolve it as I play using it, so features land when I need them and design choices reflect my play style.
+
+## Getting started
+
+1. Drop `HelloTracker` into `Interface/AddOns`.
+2. Bind **Cycle tracking** under *Key Bindings > AddOns > HelloTracker*.
+
+## Using it
+
+- **Minimap button**: shows what you're tracking (grey when nothing is on). Click it for the tracking menu, right-click it for options, drag it to move it.
+- **Tracking menu**: lists every tracking spell this character knows: Find Herbs, Find Minerals, Find Treasure, Sense Undead, Sense Demons and the hunter tracks. Click one to switch to it. *Stop tracking* turns tracking off. The menu doesn't open in combat. Use the cycle key there.
+- **Cycle key**: each press switches to the next spell in your cycle. By default the cycle is your gathering spells, so a herbalist-miner alternates Find Herbs and Find Minerals. You can choose the spells in the options, per character. The key also works in combat. In a macro, use `/click HelloTrackerCycleButton`.
+- **Reminder**: when tracking is off, a pulsing button shows the spell you last tracked. Click it to turn that spell on again. Right-click hides it until tracking is on again. Shift-drag moves it. It never shows in combat, while you're dead, or on a flight path.
+- **After death**: tracking falls off when you die. Once you're alive again, the reminder offers back what you had on. This works even if you've switched off the general reminder.
+
+Stopping tracking on purpose, from the menu or by right-clicking Blizzard's tracking icon, doesn't trigger the reminder.
+
+## Commands
+
+```
+/ht                open the tracking menu
+/ht list           list your tracking spells and the cycle
+/ht reminder       put the reminder button back in its default place
+/ht config         open the options panel
+/ht reset          wipe all HelloTracker data and reload
+```
+
+## Caveats
+
+- Only works on Classic Era, no support for other game versions.
+- The client doesn't let addons cast spells on their own, so HelloTracker can't switch tracking on a timer or bring it back after death by itself. Every switch takes a click or a key press.
+
+## License
+
+Released under the [MIT License](LICENSE).
