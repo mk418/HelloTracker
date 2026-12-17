@@ -11,7 +11,7 @@ Tracking for WoW Classic Era: pick a tracking spell from the minimap, switch bet
 
 ## Using it
 
-- **Minimap button**: shows what you're tracking (grey when nothing is on). It replaces Blizzard's tracking icon, which stays hidden while the button is shown. Click it for the tracking menu, right-click it for options, drag it to move it.
+- **Minimap button**: shows what you're tracking. When nothing is on, it shows the spell the cycle key would turn on, in grey. A grey question mark means the character has no tracking spells. It replaces Blizzard's tracking icon, which stays hidden while the button is shown. Click it for the tracking menu, right-click it for options, drag it to move it.
 - **Tracking menu**: lists every tracking spell this character knows: Find Herbs, Find Minerals, Find Treasure, Sense Undead, Sense Demons and the hunter tracks. Click one to switch to it. *Stop tracking* turns tracking off. The menu doesn't open in combat. Use the cycle key there.
 - **Cycle key**: each press switches to the next spell in your cycle. By default the cycle is your gathering spells, so a herbalist-miner alternates Find Herbs and Find Minerals. You can choose the spells in the options, per character. The key also works in combat. In a macro, use `/click HelloTrackerCycleButton`.
 - **Reminder**: when tracking is off, a pulsing button shows the spell you last tracked. Click it to turn that spell on again. Right-click hides it until tracking is on again. Shift-drag moves it. It never shows in combat, while you're dead, or on a flight path.

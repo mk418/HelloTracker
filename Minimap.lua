@@ -6,7 +6,8 @@ local Minimap_ = ns.Minimap
 -- Where HelloUI puts Blizzard's tracking icon on the rim (the LFG eye at about
 -- 137 degrees, plus HelloUI's 19). The button takes over that spot.
 local DEFAULT_ANGLE = 156
-local IDLE_ICON = "Interface\\Icons\\INV_Misc_Flower_02"
+-- For a character that knows no tracking spell at all.
+local NONE_ICON = "Interface\\Icons\\INV_Misc_QuestionMark"
 
 local button
 
@@ -111,7 +112,8 @@ function Minimap_:Init()
         GameTooltip:SetOwner(self, "ANCHOR_LEFT")
         GameTooltip:AddLine("HelloTracker", 1, 1, 1)
         local active, current = ns.Tracking:Active()
-        local now = (current and ns.Tracking:Name(current)) or (active and "on") or "off"
+        local now = (current and ns.Tracking:Name(current)) or (active and "on")
+            or (#ns.Tracking:Known() == 0 and "none known") or "off"
         GameTooltip:AddDoubleLine("Tracking", now, 0.7, 0.7, 0.7,
             active and 0.5 or 1, active and 1 or 0.5, 0.5)
         local cycle = CycleText()
@@ -137,8 +139,12 @@ end
 function Minimap_:Refresh()
     if not button then return end
     local active, current = ns.Tracking:Active()
+    -- With tracking off, show the spell the cycle key would turn on: the first
+    -- in the cycle. Greyed out below, like any inactive state.
+    local nextSpell = not active and ns.Tracking:CycleList()[1]
     local texture = (current and ns.Tracking:Texture(current))
-        or (active and ns.API.GetTrackingTexture()) or IDLE_ICON
+        or (active and ns.API.GetTrackingTexture())
+        or (nextSpell and ns.Tracking:Texture(nextSpell)) or NONE_ICON
     button.icon:SetTexture(texture)
     button.icon:SetDesaturated(not active)
 end
