@@ -5,7 +5,7 @@
 ## Version: 0.1.0
 ## SavedVariables: HelloTrackerDB
 ## SavedVariablesPerCharacter: HelloTrackerCharDB
-## IconTexture: Interface\Icons\INV_Misc_Flower_02
+## IconTexture: Interface\AddOns\HelloTracker\Icon.png
 ## Category: Map & Minimap
 ## X-License: MIT
 

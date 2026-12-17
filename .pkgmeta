@@ -15,6 +15,10 @@ ignore:
     # Headless test harnesses. They stub the WoW API and are run with a plain
     # lua binary, so they are no use to the client and only bulk out the zip.
     - Tests
+    # Project image for CurseForge, not something the client needs to download.
+    # Icon.png is deliberately not listed: the TOC's IconTexture points at it,
+    # so it has to ship.
+    - HelloTracker.png
 
 # No `manual-changelog` block: the packager auto-generates the changelog from
 # git commit messages between tags.
