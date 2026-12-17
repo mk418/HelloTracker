@@ -22,12 +22,17 @@ local cycle, reminder
 -- spell. In combat the wrapped OnClick advances it on its own.
 --------------------------------------------------------------------------
 
+-- The list lives in "cycle1".."cycleN", not "spell1".."spellN": a left click
+-- looks up "spell1" before "spell", so that name would always cast the first
+-- spell. A key press can also arrive as a down and an up click; only the up
+-- one casts, so only that one advances.
 local CYCLE_SNIPPET = [=[
+    if down then return false end
     local count = self:GetAttribute("count") or 0
     if count == 0 then return false end
     local index = (self:GetAttribute("index") or 0) % count + 1
     self:SetAttribute("index", index)
-    self:SetAttribute("spell", self:GetAttribute("spell" .. index))
+    self:SetAttribute("spell", self:GetAttribute("cycle" .. index))
 ]=]
 
 local function BuildCycle()
@@ -64,7 +69,7 @@ function Buttons:SyncCycle()
     local list = ns.Tracking:CycleList()
     cycle:SetAttribute("count", #list)
     for i, id in ipairs(list) do
-        cycle:SetAttribute("spell" .. i, ns.Tracking:Name(id))
+        cycle:SetAttribute("cycle" .. i, ns.Tracking:Name(id))
     end
     local _, current = ns.Tracking:Active()
     cycle:SetAttribute("index", Buttons.CycleIndex(list, current))

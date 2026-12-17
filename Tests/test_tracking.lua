@@ -156,7 +156,8 @@ expect("no gathering: cycle is every known spell",
 
 login({ 2383, 2580, 1494 }, 2383)
 expect("cycle button count", cycle():GetAttribute("count"), 2)
-expect("cycle button spell1", cycle():GetAttribute("spell1"), "Find Herbs")
+expect("cycle button cycle1", cycle():GetAttribute("cycle1"), "Find Herbs")
+expect("cycle button leaves spell1 unset", cycle():GetAttribute("spell1"), nil)
 expect("cycle index points at the active spell", cycle():GetAttribute("index"), 1)
 
 ns.Tracking:SetInCycle(1494, true)
