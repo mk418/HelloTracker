@@ -4,7 +4,7 @@ ns.Config = {}
 local Config = ns.Config
 
 local accountDefaults = {
-    minimap = { hide = false, angle = 215 },
+    minimap = { hide = false, angle = 156 },
     -- Show a button that turns tracking back on when it's off
     remindWhenOff = true,
     -- ...and always after tracking was lost to a death, even if the above is off

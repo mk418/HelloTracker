@@ -34,10 +34,10 @@ The cycle is a set of spell IDs per character, kept in menu order, so there is n
 - **Tracking menu**: from the minimap button or `/ht`, with every known tracking spell and *Stop tracking*.
 - **Cycle key**: a keybinding and `/click HelloTrackerCycleButton`, configurable per character.
 - **Reminder**: a movable button when tracking is off; separately switchable for after death.
-- **Minimap button**: shows the active tracking.
+- **Minimap button**: shows the active tracking. It takes the spot HelloUI gives Blizzard's tracking icon and hides that icon while it is shown.
 
 ## Out of scope
 
 - **Automatic switching.** Not possible without a hardware event, and timer-based workarounds that hijack other keys are a liability.
-- **Restyling Blizzard's tracking icon.** HelloUI already does that; HelloTracker leaves it alone.
+- **Restyling Blizzard's tracking icon.** HelloUI already does that. HelloTracker only hides it while its own minimap button is shown.
 - **Anything outside Classic Era.**

@@ -3,10 +3,38 @@ local ADDON_NAME, ns = ...
 ns.Minimap = {}
 local Minimap_ = ns.Minimap
 
-local DEFAULT_ANGLE = 215  -- left of the minimap, clear of HelloGear's default
+-- Where HelloUI puts Blizzard's tracking icon on the rim (the LFG eye at about
+-- 137 degrees, plus HelloUI's 19). The button takes over that spot.
+local DEFAULT_ANGLE = 156
 local IDLE_ICON = "Interface\\Icons\\INV_Misc_Flower_02"
 
 local button
+
+-- Blizzard's own tracking icon. MiniMapTracking on 1.15.x; the other name is
+-- what older clients and some addons use.
+local function BlizzardTracking()
+    return _G["MiniMapTracking"] or _G["MiniMapTrackingFrame"]
+end
+
+-- While the button is shown it replaces Blizzard's tracking icon, so that icon
+-- stays hidden. Blizzard and HelloUI both call Show on it when tracking
+-- changes, which is why this hides it again from its OnShow.
+local hooked
+local function SyncBlizzardTracking()
+    local f = BlizzardTracking()
+    if not (f and button) then return end
+    if not hooked then
+        hooked = true
+        f:HookScript("OnShow", function(self)
+            if button:IsShown() then self:Hide() end
+        end)
+    end
+    if button:IsShown() then
+        f:Hide()
+    elseif ns.API.GetTrackingTexture() then
+        f:Show()
+    end
+end
 
 local function Store()
     return ns.Config:GetTable("minimap")
@@ -116,7 +144,9 @@ function Minimap_:Refresh()
 end
 
 function Minimap_:ApplyVisibility()
-    if button then button:SetShown(not Store().hide) end
+    if not button then return end
+    button:SetShown(not Store().hide)
+    SyncBlizzardTracking()
 end
 
 function Minimap_:GetButton()
