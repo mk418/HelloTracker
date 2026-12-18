@@ -7,7 +7,7 @@ Tracking for WoW Classic Era: pick a tracking spell from the minimap, switch bet
 ## Getting started
 
 1. Drop `HelloTracker` into `Interface/AddOns`.
-2. **Cycle tracking** is bound to `ALT-T` by default. Change it under *Key Bindings > AddOns > HelloTracker*.
+2. **Cycle tracking** is bound to `ALT-T` by default. Change it under *Key Bindings > AddOns > HelloTracker*. If the key does nothing, bind it there yourself.
 
 ## Using it
 
