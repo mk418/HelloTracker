@@ -2,7 +2,7 @@
 ## Title: HelloTracker
 ## Notes: Tracking for Classic Era - a quick-pick menu, a cycle keybind for herbs and ore, and a reminder after death.
 ## Author: Drikk
-## Version: 0.1.0
+## Version: 0.1.1
 ## SavedVariables: HelloTrackerDB
 ## SavedVariablesPerCharacter: HelloTrackerCharDB
 ## IconTexture: Interface\AddOns\HelloTracker\Icon.png

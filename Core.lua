@@ -1,6 +1,6 @@
 local ADDON_NAME, ns = ...
 ns.ADDON_NAME = ADDON_NAME
-ns.VERSION = "0.1.0"
+ns.VERSION = "0.1.1"
 
 _G.BINDING_HEADER_HELLOTRACKER = "HelloTracker"
 _G["BINDING_NAME_CLICK HelloTrackerCycleButton:LeftButton"] = "Cycle tracking"
@@ -84,15 +84,15 @@ local function trim(s) return (s:gsub("^%s+", ""):gsub("%s+$", "")) end
 
 local usage = {
     "commands:",
-    "  /ht            - open the tracking menu",
-    "  /ht list       - list your tracking spells and the cycle",
-    "  /ht reminder   - put the reminder button back in its default place",
-    "  /ht config     - open the options panel",
-    "  /ht reset      - wipe all HelloTracker data and reload",
+    "  /htr           - open the tracking menu",
+    "  /htr list      - list your tracking spells and the cycle",
+    "  /htr reminder  - put the reminder button back in its default place",
+    "  /htr config    - open the options panel",
+    "  /htr reset     - wipe all HelloTracker data and reload",
     "Bind \"Cycle tracking\" under Key Bindings > AddOns, or use /click HelloTrackerCycleButton in a macro.",
 }
 
-SLASH_HELLOTRACKER1 = "/ht"
+SLASH_HELLOTRACKER1 = "/htr"
 SLASH_HELLOTRACKER2 = "/hellotracker"
 SlashCmdList["HELLOTRACKER"] = function(msg)
     msg = trim(msg or "")

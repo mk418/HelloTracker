@@ -151,9 +151,9 @@ function Config:CreatePanel()
         "Bind \"Cycle tracking\" under Key Bindings > AddOns > HelloTracker,\n" ..
         "or put /click HelloTrackerCycleButton in a macro.\n\n" ..
         "Slash commands:\n" ..
-        "  /ht - open the tracking menu\n" ..
-        "  /ht list - list your tracking spells and the cycle\n" ..
-        "  /ht reset - wipe all HelloTracker data and reload"
+        "  /htr - open the tracking menu\n" ..
+        "  /htr list - list your tracking spells and the cycle\n" ..
+        "  /htr reset - wipe all HelloTracker data and reload"
     )
 
     panel:HookScript("OnShow", function()

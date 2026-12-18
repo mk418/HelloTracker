@@ -22,11 +22,11 @@ Stopping tracking on purpose, from the menu or by right-clicking Blizzard's trac
 ## Commands
 
 ```
-/ht                open the tracking menu
-/ht list           list your tracking spells and the cycle
-/ht reminder       put the reminder button back in its default place
-/ht config         open the options panel
-/ht reset          wipe all HelloTracker data and reload
+/htr               open the tracking menu
+/htr list          list your tracking spells and the cycle
+/htr reminder      put the reminder button back in its default place
+/htr config        open the options panel
+/htr reset         wipe all HelloTracker data and reload
 ```
 
 ## Caveats
